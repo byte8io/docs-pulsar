@@ -42,6 +42,27 @@ throw new Error("Payment gateway unavailable");
 
 Failed network requests that result in JavaScript errors are captured.
 
+### Console Warnings (opt-in)
+
+Third-party services often announce their own degradation only via `console.warn` — for example, a consent manager CDN that has exhausted its plan quota logs a warning while serving an HTTP 200 stub:
+
+```javascript
+// The only visible symptom of a broken consent setup
+console.warn('[CCM19] Quota exceeded');
+```
+
+Enable **Capture Console Warnings** on a browser-checked page to record these. Captured warnings are **advisory by default** — they show up on the check but never trigger an alert on their own.
+
+To alert on a specific warning, add a **warn alert** pattern (in the page's error patterns, type *Warn Alert*). A captured warning matching the pattern degrades the check and sends an alert naming the warning:
+
+```
+Warn alert pattern: [CCM19] Quota exceeded
+```
+
+:::caution Be specific with warn alert patterns
+Use a distinctive substring, not something generic like `quota exceeded` — browsers emit benign `QuotaExceededError` warnings for localStorage (e.g. Safari private mode), which would false-positive.
+:::
+
 ## Configuration
 
 ### Wait for Selector

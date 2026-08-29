@@ -26,6 +26,8 @@ const sidebars: SidebarsConfig = {
         "monitoring/http-checks",
         "monitoring/browser-checks",
         "monitoring/checkout-flows",
+        "monitoring/third-party-dependencies",
+        "monitoring/consent-guard",
         "monitoring/health-monitoring",
         "monitoring/basic-auth",
       ],

@@ -24,6 +24,10 @@ Pulsar's alerting system notifies you when issues are detected with your monitor
 | **Degraded** | Response time exceeds threshold |
 | **JS Error** | JavaScript error detected |
 | **Checkout Failed** | Checkout flow step failed |
+| **Dependency Failing** | A monitored [third-party dependency](../monitoring/third-party-dependencies) serves an error, a stub, or a too-small response |
+| **Consent Violation** | [Consent Guard](../monitoring/consent-guard) observed tracking requests firing without a consent decision |
+
+Incident-severity alerts (Down, Checkout Failed, Dependency Failing, Consent Violation, and security compromises) always page instantly. Lower-severity alerts can roll into a daily digest depending on your channel's delivery mode.
 
 ## Alert Lifecycle
 
