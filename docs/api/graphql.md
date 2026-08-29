@@ -35,6 +35,9 @@ type Query {
   # Site pages
   sitePages(siteId: ID!): [SitePage!]!
 
+  # Third-party dependencies (includes each dependency's latest check status)
+  siteDependencies(siteId: ID!): [SiteDependency!]!
+
   # Checks
   checks(siteId: ID!, limit: Int): [Check!]!
   recentActivity(siteId: ID!, limit: Int): [Check!]!
@@ -73,10 +76,19 @@ type Mutation {
   updateCheckoutFlowConfig(id: ID!, input: CheckoutFlowInput!): Site!
   disableCheckoutFlow(id: ID!): Site!
 
+  # Consent guard
+  updateConsentGuardConfig(id: ID!, input: ConsentGuardConfigInput!): Site!
+  disableConsentGuard(id: ID!): Site!
+
   # Site pages
   createSitePage(input: CreateSitePageInput!): SitePage!
   updateSitePage(id: ID!, input: UpdateSitePageInput!): SitePage!
   deleteSitePage(id: ID!): Boolean!
+
+  # Third-party dependencies
+  createSiteDependency(input: CreateSiteDependencyInput!): SiteDependency!
+  updateSiteDependency(id: ID!, input: UpdateSiteDependencyInput!): SiteDependency!
+  deleteSiteDependency(id: ID!): Boolean!
 
   # Alerts
   resolveAlert(id: ID!): Alert!
