@@ -78,8 +78,8 @@ Control how often you receive emails:
 
 | Setting | Description |
 |---------|-------------|
-| **Immediate** | Send as soon as issue is detected |
-| **Digest** | Hourly summary of all alerts |
+| **Immediate** | Send every alert as soon as it's detected |
+| **Incidents instant, rest daily** | Incident alerts (site down, checkout failed, security compromises, advisories) still page immediately; everything lower-severity is rolled into one **daily digest** email at the hour you choose |
 
 ### Alert Types
 

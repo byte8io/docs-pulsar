@@ -46,6 +46,14 @@ Expected content: "Add to Cart"
 | DNS resolution failure | **Down** |
 | SSL certificate error | **Down** |
 
+## How Downtime Is Confirmed
+
+Pulsar doesn't page you on the first failed request — a single blip shouldn't wake anyone up:
+
+1. **Immediate re-check.** When a check comes back Down, Pulsar waits a few seconds and runs it again. A transient failure that clears on the retry never becomes an alert.
+2. **Confirmation threshold.** An alert is only created after a configurable number of consecutive failed checks (default **2**), and a site is only marked recovered after the same number of consecutive healthy checks. You can tune both per site.
+3. **Flap detection.** If a site rapidly toggles between up and down, Pulsar recognises the pattern and collapses it into a single "flapping" alert instead of paging on every transition.
+
 ## Response Time Thresholds
 
 Pulsar tracks response times to help identify performance issues:

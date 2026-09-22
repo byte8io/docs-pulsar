@@ -1,7 +1,7 @@
 ---
 sidebar_position: 1
 title: Alerts Overview
-description: Learn how Pulsar's intelligent alerting system notifies you of Magento store issues. Configure email, Slack, Discord, PagerDuty, and webhook notifications.
+description: Learn how Pulsar's intelligent alerting system notifies you of Magento store issues. Configure email, Slack, Discord, and PagerDuty notifications.
 keywords: [alerts, notifications, magento alerts, downtime alerts, alert management, monitoring alerts]
 ---
 
@@ -26,8 +26,12 @@ Pulsar's alerting system notifies you when issues are detected with your monitor
 | **Checkout Failed** | Checkout flow step failed |
 | **Dependency Failing** | A monitored [third-party dependency](../monitoring/third-party-dependencies) serves an error, a stub, or a too-small response |
 | **Consent Violation** | [Consent Guard](../monitoring/consent-guard) observed tracking requests firing without a consent decision |
+| **DNS Change** | A monitored [DNS record](../monitoring/dns-monitoring) changed (NS/MX changes flagged as a possible hijack) |
+| **DNS Blocklist** | A resolved IP was found on a DNS blocklist |
+| **Health Issue** | A [Magento health collector](../monitoring/health-monitoring) reported degraded/critical status |
+| **Security Advisory** | A published CVE affects your store's Magento version (and no matching patch was detected) |
 
-Incident-severity alerts (Down, Checkout Failed, Dependency Failing, Consent Violation, and security compromises) always page instantly. Lower-severity alerts can roll into a daily digest depending on your channel's delivery mode.
+Incident-severity alerts (Down, Checkout Failed, Dependency Failing, Consent Violation, security compromises, and security advisories) always page instantly. Lower-severity alerts can roll into a daily digest depending on your channel's delivery mode.
 
 ## Alert Lifecycle
 
@@ -44,7 +48,7 @@ Notifications are sent through all configured channels (email, Slack, Discord, e
 ### Resolved
 The alert auto-resolves when:
 - The site returns to healthy status
-- The error no longer occurs for 3 consecutive checks
+- It stays healthy for the configured number of consecutive checks (anti-flap confirmation; default 2)
 
 ### Acknowledged
 Manually acknowledge an alert to stop notifications while investigating.
@@ -67,7 +71,6 @@ Configure how you receive alerts:
 | [Slack](./slack-integration) | Team visibility, quick response |
 | [Discord](./discord-integration) | Team chat integration |
 | [PagerDuty](./pagerduty-integration) | On-call escalation |
-| [Webhooks](./webhooks) | Custom integrations |
 
 ## Muting Alerts
 
@@ -90,4 +93,4 @@ View past alerts for a site:
 2. Click **Alerts** tab
 3. Filter by date range or status
 
-Historical data is retained for 90 days.
+How long historical data is retained depends on your plan (from 7 to 365 days).

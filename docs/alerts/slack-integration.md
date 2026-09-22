@@ -59,23 +59,18 @@ Time: 2024-01-15 14:45:00 UTC
 <https://pulsar.byte8.io/sites/abc123|View in Pulsar>
 ```
 
-## Channel Recommendations
+## Multiple Channels and Sites
 
-| Channel | Use Case |
-|---------|----------|
-| `#alerts` | All Pulsar notifications |
-| `#oncall` | Critical alerts only |
-| `#dev-team` | Development-related issues |
+You can create more than one Slack connection (for example one per team Slack workspace or channel) and attach the right ones to each site:
 
-## Multiple Channels
+1. Create a Slack channel connection for each Slack channel you want to post to
+2. Link the relevant channel(s) to each site from the site's notification settings
 
-Send different alert types to different channels:
+Every alert for a site is delivered to all channels linked to that site. Routing *different alert types* to *different* channels is not currently supported — a linked channel receives all of that site's alerts (subject to digest/mute settings).
 
-1. Create webhooks for each channel
-2. Configure routing in Pulsar:
-   - Critical alerts → `#oncall`
-   - JS errors → `#frontend-team`
-   - All alerts → `#monitoring`
+:::tip Keep on-call focused
+For on-call escalation with severity handling, use [PagerDuty](./pagerduty-integration) — incident-severity alerts trigger an incident while lower-severity ones don't.
+:::
 
 ## Best Practices
 

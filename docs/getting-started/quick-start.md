@@ -47,7 +47,6 @@ Go to **Settings** (gear icon) to configure how you want to be alerted:
 - Slack integration
 - Discord integration
 - PagerDuty integration
-- Custom webhooks
 
 ## What's Next?
 

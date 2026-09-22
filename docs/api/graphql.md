@@ -52,12 +52,19 @@ type Query {
   responseTimeData(siteId: ID!, days: Int): [ResponseTimeDataPoint!]!
   quotaUsage: QuotaInfo!
 
-  # Notification settings
-  notificationSettings: NotificationSettings
+  # Notification channels
+  notificationChannels: [NotificationChannel!]!
+  siteNotificationChannels(siteId: ID!): [NotificationChannel!]!
+
+  # Magento health monitoring
+  siteHealth(siteId: ID!): SiteHealth
+  siteHealthHistory(siteId: ID!, limit: Int): [SiteHealth!]!
+  siteLogErrors(siteId: ID!): [LogError!]!
 
   # Error patterns (per site or page)
   siteErrorPatterns(siteId: ID!): [ErrorPattern!]!
   pageErrorPatterns(pageId: ID!): [ErrorPattern!]!
+  defaultJsIgnorePatterns: [String!]!
 }
 ```
 
@@ -80,6 +87,17 @@ type Mutation {
   updateConsentGuardConfig(id: ID!, input: ConsentGuardConfigInput!): Site!
   disableConsentGuard(id: ID!): Site!
 
+  # DNS monitoring
+  updateDnsConfig(id: ID!, input: DnsConfigInput!): Site!
+  disableDnsConfig(id: ID!): Site!
+
+  # Magento health endpoint
+  updateHealthEndpointConfig(id: ID!, input: HealthEndpointConfigInput!): Site!
+  updateHealthCollectorOverrides(id: ID!, input: [CollectorOverrideInput!]!): Site!
+
+  # Checkout flow
+  detectCheckoutFlowConfig(id: ID!, productPath: String!): SiteDetectionResult!
+
   # Site pages
   createSitePage(input: CreateSitePageInput!): SitePage!
   updateSitePage(id: ID!, input: UpdateSitePageInput!): SitePage!
@@ -90,13 +108,25 @@ type Mutation {
   updateSiteDependency(id: ID!, input: UpdateSiteDependencyInput!): SiteDependency!
   deleteSiteDependency(id: ID!): Boolean!
 
-  # Alerts
+  # Alerts & advisories
   resolveAlert(id: ID!): Alert!
   triggerCheck(siteId: ID!): Boolean!
+  dismissAdvisory(id: ID!): Boolean!
+  undismissAdvisory(id: ID!): Boolean!
 
-  # Notifications
-  updateNotificationSettings(input: NotificationSettingsInput!): NotificationSettings!
-  testNotification(channel: String!): Boolean!
+  # Log errors
+  acknowledgeLogError(id: ID!): Boolean!
+  acknowledgeAllLogErrors(siteId: ID!): Boolean!
+  unacknowledgeLogError(id: ID!): Boolean!
+  deleteLogError(id: ID!): Boolean!
+
+  # Notification channels
+  createNotificationChannel(input: NotificationChannelInput!): NotificationChannel!
+  updateNotificationChannel(id: ID!, input: NotificationChannelInput!): NotificationChannel!
+  deleteNotificationChannel(id: ID!): Boolean!
+  linkSiteChannel(siteId: ID!, channelId: ID!): Boolean!
+  unlinkSiteChannel(siteId: ID!, channelId: ID!): Boolean!
+  testNotificationChannel(id: ID!): Boolean!
 
   # Error patterns
   createSiteErrorPattern(input: CreateErrorPatternInput!): ErrorPattern!
@@ -107,6 +137,10 @@ type Mutation {
   deletePageErrorPattern(id: ID!): Boolean!
 }
 ```
+
+:::note
+The live schema is the source of truth — some input-type shapes above are illustrative. Explore the exact types with the GraphQL Playground (see below) when logged in.
+:::
 
 ## Types
 
@@ -168,15 +202,14 @@ type Check {
   createdAt: DateTime!
 }
 
-enum CheckType {
-  HTTP
-  BROWSER
-  CHECKOUT_FLOW
-}
+# checkType is a string; current values:
+#   http | browser | flow | dependency | consent_guard | health | dns
 
 enum CheckStatus {
   UP
   DOWN
+  DEGRADED
+  COMPROMISED
 }
 
 type JsError {
@@ -195,24 +228,20 @@ type JsError {
 type Alert {
   id: ID!
   siteId: ID!
-  alertType: AlertType!
-  status: AlertStatus!
+  alertType: String!
   message: String!
+  isResolved: Boolean!
   createdAt: DateTime!
   resolvedAt: DateTime
 }
 
-enum AlertType {
-  SITE_DOWN
-  PAGE_DOWN
-  JS_ERROR
-  CHECKOUT_FAILED
-}
-
-enum AlertStatus {
-  OPEN
-  RESOLVED
-}
+# alertType is a string. Current values include:
+#   site_down, site_degraded, page_down, flow_failed, flow_degraded,
+#   health_degraded, health_critical, health_compromised,
+#   consent_guard_violation, consent_guard_degraded,
+#   dependency_down, dependency_degraded,
+#   dns_record_change, dns_blocklist, security_advisory,
+#   log_errors_new, site_flapping, site_slow_flapping
 ```
 
 ### DashboardStats
@@ -243,20 +272,23 @@ type QuotaInfo {
 }
 ```
 
-### NotificationSettings
+### NotificationChannel
+
+Notifications are modelled as reusable **channels** you create once and link to
+one or more sites (not a single per-account settings object).
 
 ```graphql
-type NotificationSettings {
-  emailEnabled: Boolean!
-  emailAddresses: [String!]!
-  slackEnabled: Boolean!
-  slackWebhookUrl: String
-  discordEnabled: Boolean!
-  discordWebhookUrl: String
-  pagerdutyEnabled: Boolean!
-  pagerdutyIntegrationKey: String
-  webhookEnabled: Boolean!
-  webhookUrl: String
+type NotificationChannel {
+  id: ID!
+  name: String!
+  channelType: String!        # "email" | "slack" | "discord" | "pagerduty"
+  config: JSON!               # channel-specific (recipients, webhook URL, routing key…); secrets are write-only
+  enabled: Boolean!
+  alertDeliveryMode: String!  # "immediate" | "incidents_instant_rest_daily"
+  digestHour: Int             # local hour the daily digest is sent
+  siteCount: Int!             # how many sites this channel is linked to
+  createdAt: DateTime!
+  updatedAt: DateTime!
 }
 ```
 
@@ -348,19 +380,28 @@ mutation {
 }
 ```
 
-### Update Notification Settings
+### Create a Notification Channel and Link It to a Site
 
 ```graphql
 mutation {
-  updateNotificationSettings(input: {
-    emailEnabled: true
-    emailAddresses: ["alerts@company.com"]
-    slackEnabled: true
-    slackWebhookUrl: "https://hooks.slack.com/..."
+  createNotificationChannel(input: {
+    name: "Ops Slack"
+    channelType: "slack"
+    config: { webhookUrl: "https://hooks.slack.com/..." }
+    alertDeliveryMode: "incidents_instant_rest_daily"
   }) {
-    emailEnabled
-    slackEnabled
+    id
+    name
+    channelType
   }
+}
+```
+
+Then link the channel to a site (a channel can serve many sites):
+
+```graphql
+mutation {
+  linkSiteChannel(siteId: "site-uuid", channelId: "channel-uuid")
 }
 ```
 

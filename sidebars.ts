@@ -29,6 +29,7 @@ const sidebars: SidebarsConfig = {
         "monitoring/third-party-dependencies",
         "monitoring/consent-guard",
         "monitoring/health-monitoring",
+        "monitoring/dns-monitoring",
         "monitoring/basic-auth",
       ],
     },

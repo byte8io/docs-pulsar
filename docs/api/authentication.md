@@ -13,7 +13,7 @@ Learn how to authenticate with the Pulsar API.
 
 ### Session Cookies (Web)
 
-When using Pulsar through the web interface, authentication is handled automatically via session cookies set by `auth.byte8.io`.
+When using Pulsar through the web interface, authentication is handled automatically via session cookies set by `app.byte8.io`.
 
 All API requests from the Pulsar dashboard use this method automatically.
 
@@ -33,7 +33,7 @@ For now, API access is available through the web interface:
 
 ### How Sessions Work
 
-1. You authenticate via `auth.byte8.io`
+1. You authenticate via `app.byte8.io`
 2. A secure session cookie is set for `*.byte8.io`
 3. All requests to `pulsar.byte8.io` include this cookie
 4. The Pulsar API validates the session on each request

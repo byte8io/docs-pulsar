@@ -16,7 +16,7 @@ Health monitoring gives you deep visibility into your Magento store's internal s
 3. Enter the same API key in your Pulsar dashboard under Health Endpoint settings
 4. Pulsar periodically calls your store's `/pulsar/health` endpoint and evaluates the response
 
-Each health check returns data from up to 19 **collectors**, each monitoring a different subsystem.
+Each health check returns data from up to 23 **collectors**, each monitoring a different subsystem — from cron and indexers to security, skimmer detection, and transactional email.
 
 ## Collectors
 
@@ -39,14 +39,19 @@ Each health check returns data from up to 19 **collectors**, each monitoring a d
 | **Orders** | Order volume (24h), failed/canceled orders, stuck payments |
 | **Integrations** | Third-party integration status |
 | **PHP-FPM** | PHP-FPM process pool status |
-| **Media Integrity** | Media directory security (.htaccess rules, executable files) |
-| **Upload Endpoint** | Suspicious upload activity in access logs |
+| **Media Integrity** | Scans `pub/media/` for PHP-executable files that should never live there (webshell/upload compromise) |
+| **Upload Endpoint** | Scans access logs for hits on file-upload endpoints from known attack tools |
+| **Content Integrity** | Scans DB-stored HTML (config head/footer, CMS blocks/pages, all scopes) for injected skimmer / obfuscated JavaScript — the [Magecart](https://sansec.io/) attack surface an ordinary check can't see |
+| **Applied Patches** | Inventories security patches and verifies each is still present in the live code (powers advisory suppression) |
+| **Transactional Email** | Detects order/invoice/shipment/credit-memo emails that were generated but never actually sent |
+| **Log Errors** | Parses recent exception/system logs into deduplicated error signatures with counts |
 
-Each collector reports one of three statuses:
+Each collector reports one of four statuses:
 
 - **Healthy** - Operating normally
 - **Degraded** - Partial issues, may need attention
 - **Critical** - Immediate attention required
+- **Compromised** - A security compromise (e.g. an injected skimmer or a webshell in `pub/media/`). Tracked as a security event separate from downtime, and it does **not** count against your uptime.
 
 ## Collector Overrides
 
@@ -90,7 +95,19 @@ Health monitoring uses a confirmation-based system to prevent false alerts:
 |-----------|---------|
 | `health_degraded` | One or more collectors degraded |
 | `health_critical` | One or more collectors critical |
+| `health_compromised` | A collector reported a security compromise (skimmer / webshell) — pages instantly |
+| `log_errors_new` | A new error signature appeared in the logs (rate-limited to avoid noise) |
 | Recovery | All collectors healthy, confirmed |
+
+:::note Advisory-only collectors
+A few collectors are **informational** and never page on their own — they populate the dashboard but are excluded from the alerting rollup: **Database Size** and **Log Errors** (Log Errors instead drives the rate-limited `log_errors_new` alert). Low-severity **System** and **Content Integrity** signals are likewise advisory; Content Integrity only pages when it finds an actual compromise.
+:::
+
+## Security Advisories (CVE awareness)
+
+Because the **System** collector reports your exact Magento version and edition, Pulsar can match your store against published security advisories (NVD, Adobe bulletins, GitHub, and Sansec). When a CVE affects your version, you get a **Security Advisory** alert — and the **Applied Patches** collector suppresses it if it verifies you've already applied the fix, re-alerting only if that patch later disappears (e.g. wiped by a `composer install`). Security advisories are incident-severity and page instantly.
+
+The **Content Integrity** collector's skimmer signatures update automatically between extension releases, so newly discovered attack patterns are detected without a module upgrade.
 
 ## Enabling/Disabling Collectors
 
