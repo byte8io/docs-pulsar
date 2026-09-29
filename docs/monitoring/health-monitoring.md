@@ -107,7 +107,39 @@ A few collectors are **informational** and never page on their own — they popu
 
 Because the **System** collector reports your exact Magento version and edition, Pulsar can match your store against published security advisories (NVD, Adobe bulletins, GitHub, and Sansec). When a CVE affects your version, you get a **Security Advisory** alert — and the **Applied Patches** collector suppresses it if it verifies you've already applied the fix, re-alerting only if that patch later disappears (e.g. wiped by a `composer install`). Security advisories are incident-severity and page instantly.
 
-The **Content Integrity** collector's skimmer signatures update automatically between extension releases, so newly discovered attack patterns are detected without a module upgrade.
+## Detection Signature Feed
+
+The **Content Integrity** collector ships with a built-in set of skimmer /
+obfuscation signatures. The **Detection Signature Feed** keeps that set current
+*between* extension releases: the module pulls Pulsar's latest content-integrity
+signatures on a schedule, so newly discovered attack patterns are detected
+without a module upgrade.
+
+It's a one-way pull from your store to Pulsar (`GET /signatures/bundle`),
+authenticated with a shared bearer token. It's **best-effort and fail-safe** —
+if the feed is ever unreachable, the module keeps the last set it successfully
+fetched (and, failing that, the signatures shipped with the module). It never
+affects your storefront.
+
+### Configuration
+
+In Magento Admin, go to **Stores → Configuration → Byte8 → Pulsar → Detection
+Signature Feed**:
+
+| Setting | Value |
+|---------|-------|
+| **Enable Signature Feed** | `Yes` |
+| **Feed URL** | `https://pulsar.byte8.io/signatures/bundle` |
+| **Feed Token** | The token **provided to you by Byte8** (stored encrypted) |
+
+Leave the Feed URL empty to disable pulling. The module fetches hourly via cron;
+to pull immediately after configuring, run `bin/magento cron:run --group=default`.
+
+:::note How the pull works
+Each fetch sends an `If-None-Match` header, so an unchanged signature set costs a
+cheap `304 Not Modified` — the module only downloads a new bundle when Pulsar has
+actually published one.
+:::
 
 ## Enabling/Disabling Collectors
 
