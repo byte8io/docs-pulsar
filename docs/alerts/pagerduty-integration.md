@@ -21,13 +21,17 @@ Connect Pulsar to PagerDuty for on-call alerting and incident management.
    - Integration: Select **Events API v2**
 5. Copy the **Integration Key**
 
-### Step 2: Add to Pulsar
+### Step 2: Create the channel in Pulsar
 
-1. Go to **Settings** in Pulsar
-2. Find the **PagerDuty** section
-3. Paste your Integration Key
-4. Click **Test** to verify
-5. Click **Save**
+1. Go to **Settings** → **Notification Channels** → **Create Channel**
+2. Enter a **Channel Name** (for example "On-Call PagerDuty")
+3. Set **Channel Type** to **PagerDuty**
+4. Paste the key into **Integration Key**
+5. Click **Create**
+
+### Step 3: Link the channel to your sites
+
+A channel sends nothing until it is attached to a site. Open the site in Pulsar, click **Link Channel** in the **Notification Channels** card and pick the channel. Repeat for every site that should alert there. Use the **Test** action on the channel row in Settings to send a test message.
 
 ## How It Works
 
@@ -37,7 +41,6 @@ Pulsar integrates with PagerDuty Events API v2:
 |--------------|------------------|
 | Site goes down | Creates incident (trigger) |
 | Site recovers | Resolves incident |
-| Alert acknowledged | Updates incident |
 
 ## Incident Details
 
@@ -80,7 +83,7 @@ Consider creating multiple services for different severity levels:
 1. Verify the Integration Key is correct
 2. Check PagerDuty service is active
 3. Ensure the service isn't in maintenance mode
-4. Test with the **Test** button in Pulsar settings
+4. Send a **Test** from the channel row in Settings
 
 ### Incidents Not Resolving
 

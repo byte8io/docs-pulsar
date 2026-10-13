@@ -11,22 +11,28 @@ Email is the default notification channel in Pulsar. Configure who receives aler
 
 ## Setup
 
-Email notifications are enabled by default using your account email.
+Email is a notification channel like any other: create it once, then link it to the sites it should cover.
 
-### Adding Recipients
+### Creating an email channel
 
-1. Go to **Settings > Notifications**
-2. Under **Email**, click **Add Recipient**
-3. Enter the email address
-4. Click **Save**
+1. Go to **Settings** → **Notification Channels** → **Create Channel**
+2. Enter a **Channel Name** (for example "Ops team")
+3. Set **Channel Type** to **Email**
+4. Add up to **5 email addresses**
+5. Optionally set a **Timezone** for this channel; it defaults to your account timezone and drives the digest send time
+6. Choose the **Alert delivery** mode (see below)
+7. Click **Create**
 
-### Multiple Recipients
+### Linking it to sites
 
-Add multiple email addresses to notify your entire team:
+A channel sends nothing until it is attached to a site. Open the site, click **Link Channel** in the **Notification Channels** card and pick the email channel. Use the **Test** action on the channel row in Settings to send a test email.
 
-- Primary on-call: `oncall@company.com`
-- Development lead: `dev-lead@company.com`
-- External monitoring: `alerts@pagerduty.com`
+### Delivery modes
+
+| Mode | What it does |
+|------|--------------|
+| **Incidents instant, rest daily digest** (default) | Down, compromised and checkout failures email immediately. Degraded states, new log errors and advisories roll into one daily digest sent at the hour you choose, in the channel's timezone. |
+| **Everything instant** | Every alert emails as it happens. |
 
 ## Email Content
 

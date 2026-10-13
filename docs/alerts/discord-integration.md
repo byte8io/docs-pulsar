@@ -20,13 +20,17 @@ Connect Pulsar to Discord for real-time alerts in your server.
 5. Select the channel for alerts
 6. Click **Copy Webhook URL**
 
-### Step 2: Add to Pulsar
+### Step 2: Create the channel in Pulsar
 
-1. Go to **Settings** in Pulsar
-2. Find the **Discord** section
-3. Paste your webhook URL
-4. Click **Test** to verify
-5. Click **Save**
+1. Go to **Settings** → **Notification Channels** → **Create Channel**
+2. Enter a **Channel Name** (for example "Dev Discord")
+3. Set **Channel Type** to **Discord**
+4. Paste the URL into **Webhook URL**
+5. Click **Create**
+
+### Step 3: Link the channel to your sites
+
+A channel sends nothing until it is attached to a site. Open the site in Pulsar, click **Link Channel** in the **Notification Channels** card and pick the channel. Repeat for every site that should alert there. Use the **Test** action on the channel row in Settings to send a test message.
 
 ## Message Format
 
@@ -81,7 +85,7 @@ View in Pulsar →
 1. Verify the webhook URL is correct and complete
 2. Check if the webhook was deleted in Discord
 3. Ensure the channel still exists
-4. Test with the **Test** button in settings
+4. Send a **Test** from the channel row in Settings
 
 ### Rate Limiting
 
