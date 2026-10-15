@@ -6,7 +6,7 @@ const config: Config = {
   title: "Byte8 Pulsar",
   tagline:
     "24/7 uptime + checkout monitoring for any ecommerce platform. Smart alerting on the channels you already use. Optional Magento extension adds 15+ health collectors.",
-  favicon: "img/favicon.ico",
+  favicon: "img/favicon.svg",
 
   // Future flags for Docusaurus v4 compatibility
   future: {
@@ -103,7 +103,7 @@ const config: Config = {
       logo: {
         alt: "Byte8 Pulsar",
         src: "img/logo.svg",
-        srcDark: "img/logo-dark.svg",
+        srcDark: "img/logo.svg",
         width: 32,
         height: 32,
       },
