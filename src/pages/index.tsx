@@ -156,7 +156,7 @@ export default function Home(): React.ReactElement {
               href="/docs/getting-started/quick-start"
               icon="☁️"
               title="Hosted SaaS"
-              body="Sign up at pulsar.byte8.io, paste your store URL, monitoring starts immediately. No agents to install, no infra to babysit, no servers to patch. We host, you watch."
+              body="Sign up at byte8.io/products/pulsar, paste your store URL, monitoring starts immediately. No agents to install, no infra to babysit, no servers to patch. We host, you watch."
               cta="Sign up"
             />
             <FeatureCard

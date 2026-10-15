@@ -11,7 +11,7 @@ Get up and running with Pulsar in under 5 minutes.
 
 ## Prerequisites
 
-- A Byte8 account ([sign up here](https://pulsar.byte8.io))
+- A Byte8 account ([sign up here](https://byte8.io/products/pulsar))
 - A Magento store URL to monitor
 
 ## Step 1: Log in to Pulsar
