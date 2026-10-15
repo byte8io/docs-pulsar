@@ -85,7 +85,6 @@ const config: Config = {
 
   themeConfig: {
     // Social card for sharing (Open Graph / Twitter)
-    image: "img/pulsar-social-card.jpg",
     metadata: [
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:title", content: "Pulsar - Magento Monitoring & Synthetic Checks" },
