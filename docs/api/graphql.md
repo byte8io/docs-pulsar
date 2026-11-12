@@ -241,7 +241,7 @@ type Alert {
 #   consent_guard_violation, consent_guard_degraded,
 #   dependency_down, dependency_degraded,
 #   dns_record_change, dns_blocklist, security_advisory,
-#   log_errors_new, site_flapping, site_slow_flapping
+#   log_errors_new, log_errors_burst, site_flapping, site_slow_flapping
 ```
 
 ### DashboardStats

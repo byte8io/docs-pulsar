@@ -97,6 +97,7 @@ Health monitoring uses a confirmation-based system to prevent false alerts:
 | `health_critical` | One or more collectors critical |
 | `health_compromised` | A collector reported a security compromise (skimmer / webshell) — pages instantly |
 | `log_errors_new` | A new error signature appeared in the logs (rate-limited to avoid noise) |
+| `log_errors_burst` | 10+ new error signatures within an hour (a scan or a fresh regression) — sent once, then further new types are folded into it for 24h |
 | Recovery | All collectors healthy, confirmed |
 
 :::note Advisory-only collectors
