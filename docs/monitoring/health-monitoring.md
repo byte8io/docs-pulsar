@@ -44,7 +44,7 @@ Each health check returns data from up to 23 **collectors**, each monitoring a d
 | **Content Integrity** | Scans DB-stored HTML (config head/footer, CMS blocks/pages, all scopes) for injected skimmer / obfuscated JavaScript — the [Magecart](https://sansec.io/) attack surface an ordinary check can't see |
 | **Applied Patches** | Inventories security patches and verifies each is still present in the live code (powers advisory suppression) |
 | **Transactional Email** | Detects order/invoice/shipment/credit-memo emails that were generated but never actually sent |
-| **Log Errors** | Parses recent exception/system logs into deduplicated error signatures with counts |
+| **Log Errors** | Parses recent exception/system logs into deduplicated error signatures with counts. Magento's own address-validator rejections (2.4.7+ phone / street / city / name, which core logs at CRITICAL) are recognised as **customer input** and listed separately, never alerted |
 
 Each collector reports one of four statuses:
 
@@ -96,7 +96,7 @@ Health monitoring uses a confirmation-based system to prevent false alerts:
 | `health_degraded` | One or more collectors degraded |
 | `health_critical` | One or more collectors critical |
 | `health_compromised` | A collector reported a security compromise (skimmer / webshell) — pages instantly |
-| `log_errors_new` | A new error signature appeared in the logs (rate-limited to avoid noise) |
+| `log_errors_new` | A new error signature appeared in the logs (rate-limited to avoid noise). Customer input rejections never raise it |
 | `log_errors_burst` | 10+ new error signatures within an hour (a scan or a fresh regression) — sent once, then further new types are folded into it for 24h |
 | Recovery | All collectors healthy, confirmed |
 
