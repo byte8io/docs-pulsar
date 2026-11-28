@@ -103,7 +103,7 @@ Every shipping-step run identifies itself the same way, so you can keep it out o
 
 - **Name:** `Pulsar Synthetic`
 - **Email:** `pulsar+<site id>@synthetic.byte8.io` — shown in the card once the flow is configured. Mail to this domain is accepted and discarded.
-- **Request header:** `X-Pulsar-Synthetic: <site id>` on every request of every flow run (base flow included).
+- **Request header:** `X-Pulsar-Synthetic: <site id>` on every request to your store's domain (and its subdomains) in every flow run, base flow included. It is never sent to third-party hosts, so it cannot trip their CORS rules.
 
 **Before you enable the shipping step**, exclude that email from anything that reacts to a cart or an email address:
 
