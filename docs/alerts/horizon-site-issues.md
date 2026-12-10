@@ -21,7 +21,7 @@ On the Free plan Pulsar does not take the issue, and Horizon emails you about it
 
 ## When an alert is raised
 
-Horizon decides when shopper reports add up to a site issue: 3 different shoppers reporting the same kind of problem within 6 hours. One report never raises an alert. The rules are in the Horizon docs under [Site issues](https://docs.byte8.io/horizon/docs/site-issues).
+Horizon decides when shopper reports add up to a site issue. By default that is 3 different shoppers reporting the same kind of problem within 6 hours, or 2 when one of them tried the suggested fixes and still had the problem. You can change the number per store in Horizon. One shopper never raises an alert. The rules are in the Horizon docs under [Site issues](https://docs.byte8.io/horizon/docs/site-issues).
 
 When an issue opens, Pulsar creates one alert for it:
 
@@ -30,7 +30,7 @@ When an issue opens, Pulsar creates one alert for it:
 | Checkout, payment | **Reported issue** (critical) | Sent to every channel at once, like a site down alert |
 | Login, password reset, delivery options, returns, anything else | **Reported warning** | Follows each channel's delivery mode, so it may arrive in the daily digest |
 
-The alert says how many shoppers reported the problem and carries the assistant's one-sentence summary, for example "3 shoppers told the assistant about checkout problems". It never contains what a shopper wrote; read that in Horizon on the store's **Site issues** page.
+The alert says how many shoppers reported the problem, how many of them still had it after trying the suggested fixes, and carries the assistant's one-sentence summary, for example "3 shoppers told the assistant about checkout problems". It never contains what a shopper wrote; read that in Horizon on the store's **Site issues** page.
 
 More shoppers reporting the same issue update the alert without a second notification. You are notified again only if a warning becomes critical.
 
