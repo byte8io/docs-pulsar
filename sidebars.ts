@@ -44,6 +44,7 @@ const sidebars: SidebarsConfig = {
         "alerts/discord-integration",
         "alerts/pagerduty-integration",
         "alerts/webhooks",
+        "alerts/horizon-site-issues",
       ],
     },
     {

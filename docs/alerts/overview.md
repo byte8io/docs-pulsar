@@ -11,7 +11,7 @@ Pulsar's alerting system notifies you when issues are detected with your monitor
 
 ## How Alerts Work
 
-1. A check detects an issue (HTTP failure, JS error, checkout failure)
+1. A check detects an issue (HTTP failure, JS error, checkout failure), or your Horizon shopping assistant [reports one](./horizon-site-issues)
 2. Pulsar creates an alert record
 3. Notifications are sent through configured channels
 4. Alert remains open until the issue is resolved or manually acknowledged
@@ -30,8 +30,10 @@ Pulsar's alerting system notifies you when issues are detected with your monitor
 | **DNS Blocklist** | A resolved IP was found on a DNS blocklist |
 | **Health Issue** | A [Magento health collector](../monitoring/health-monitoring) reported degraded/critical status |
 | **Security Advisory** | A published CVE affects your store's Magento version (and no matching patch was detected) |
+| **Reported Issue** | Several shoppers told your [Horizon](./horizon-site-issues) shopping assistant that the checkout or payment does not work (Sentry plan and higher) |
+| **Reported Warning** | The same for login, password reset, delivery options, returns and other faults |
 
-Incident-severity alerts (Down, Checkout Failed, Dependency Failing, Consent Violation, security compromises, and security advisories) always page instantly. Lower-severity alerts can roll into a daily digest depending on your channel's delivery mode.
+Incident-severity alerts (Down, Checkout Failed, Dependency Failing, Consent Violation, Reported Issue, security compromises, and security advisories) always page instantly. Lower-severity alerts can roll into a daily digest depending on your channel's delivery mode.
 
 ## Alert Lifecycle
 
