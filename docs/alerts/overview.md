@@ -30,6 +30,7 @@ Pulsar's alerting system notifies you when issues are detected with your monitor
 | **DNS Blocklist** | A resolved IP was found on a DNS blocklist |
 | **Health Issue** | A [Magento health collector](../monitoring/health-monitoring) reported degraded/critical status |
 | **Security Advisory** | A published CVE affects your store's Magento version (and no matching patch was detected) |
+| **Checks Blocked** | Bot protection in front of the site answers Pulsar's checks with its own page, so Pulsar cannot see the site (see [Bot protection](../monitoring/bot-protection)) |
 | **Reported Issue** | Several shoppers told your [Horizon](./horizon-site-issues) shopping assistant that the checkout or payment does not work (Sentry plan and higher) |
 | **Reported Warning** | The same for login, password reset, delivery options, returns and other faults |
 
