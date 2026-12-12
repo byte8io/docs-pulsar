@@ -31,6 +31,17 @@ Every request from Pulsar contains `PulsarMonitoring`. Allow that in your protec
 
 Checkout flows also send an `X-Pulsar-Synthetic` header to your store's own domain, which you can use in a rule as well.
 
+## Where Pulsar's checks come from
+
+Every check, HTTP and browser alike, leaves from one of these addresses:
+
+```
+212.38.178.7
+212.38.178.8
+```
+
+Allowing them by address is the stricter choice: a user agent can be copied by anyone, a source address cannot. This list was last updated on 12 December 2026; if the addresses change, this page changes with them.
+
 ## Letting Pulsar through
 
 ### Anubis
@@ -50,7 +61,7 @@ On a managed host such as Hypernode, ask the host to add it if you cannot edit t
 
 ### Cloudflare
 
-Create a WAF custom rule with the expression below and the action **Skip**, ticking the protections to skip. On Cloudflare's free plan Bot Fight Mode cannot be skipped by a rule; there, allow Pulsar's addresses with an IP Access Rule instead.
+Create a WAF custom rule with the expression below and the action **Skip**, ticking the protections to skip. On Cloudflare's free plan Bot Fight Mode cannot be skipped by a rule; there, allow the two addresses [below](#where-pulsars-checks-come-from) with an IP Access Rule instead.
 
 ```
 (http.user_agent contains "PulsarMonitoring")
@@ -58,9 +69,7 @@ Create a WAF custom rule with the expression below and the action **Skip**, tick
 
 ### Other protection
 
-Allow the user agent `PulsarMonitoring` in the product's allow list. If it only accepts addresses, [contact us](mailto:hello@byte8.io) for the addresses Pulsar checks from.
-
-A user agent can be copied by anyone. If that matters for your store, allow Pulsar by address instead.
+Allow the user agent `PulsarMonitoring` in the product's allow list, or the two addresses under [Where Pulsar's checks come from](#where-pulsars-checks-come-from).
 
 ## What Pulsar recognises
 

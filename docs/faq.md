@@ -74,7 +74,7 @@ This log message means a specific collector (e.g., cron) recovered to healthy, b
 
 Common causes:
 - **Basic Auth** - If your site requires HTTP Basic Authentication, configure it in the site settings
-- **IP blocking** - Your server's firewall may block Pulsar's monitoring IPs
+- **IP blocking** - Your server's firewall may block Pulsar's monitoring addresses, `212.38.178.7` and `212.38.178.8` (see [Bot protection](./monitoring/bot-protection#where-pulsars-checks-come-from))
 - **Cloudflare/WAF/bot protection** - Firewalls and bot protection may answer automated requests with their own page. Pulsar reports such a check as blocked by bot protection instead of up or down. Allow the user agent `PulsarMonitoring`; see [Bot protection](./monitoring/bot-protection).
 - **Maintenance mode** - Magento maintenance mode returns 503, which triggers a Down alert
 
